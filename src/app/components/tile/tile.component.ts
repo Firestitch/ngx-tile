@@ -60,6 +60,11 @@ export class FsTileComponent {
   public queryParams = input<Record<string, unknown> | null>(null);
   /** Whether the list beside it is narrowed to what it counts; null, the tile is no toggle */
   public selected = input<boolean | null>(null);
+  /**
+   * @deprecated Does nothing: the tile takes the page's light or dark colors
+   * from @firestitch/style. Kept so apps that still set it compile.
+   */
+  public theme = input<'dark' | 'light' | null>(null);
   /** A toggle tile was clicked: whether it should now be selected */
   public selectedChange = output<boolean>();
 
