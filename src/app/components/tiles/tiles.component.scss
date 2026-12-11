@@ -1,5 +1,20 @@
+// As many to a line as fit, each stretched to the row's tallest
 .fs-tiles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--fs-tiles-min-width, 170px), 1fr));
+  gap: 20px;
+}
+
+// In a card, they fill its width rather than leave empty columns at the end
+fs-card,
+mat-card {
+  .fs-tiles {
+    grid-template-columns: repeat(auto-fit, minmax(var(--fs-tiles-min-width, 170px), 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .fs-tiles {
+    gap: 10px;
+  }
 }

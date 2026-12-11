@@ -1,63 +1,26 @@
 import {
-  ChangeDetectionStrategy, Component, Input, QueryList, AfterContentInit,
-  ContentChildren, HostBinding, OnDestroy, ViewEncapsulation,
+  ChangeDetectionStrategy, Component, input, ViewEncapsulation,
 } from '@angular/core';
 
-import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
 
-import { FsTileComponent } from '../tile/tile.component';
-
-
+/**
+ * A row of tiles in a grid, as many to a line as fit. Its background is the
+ * default of the tiles inside it, which each read it from here; a tile's own
+ * background wins over it.
+ */
 @Component({
-    selector: 'fs-tiles',
-    templateUrl: 'tiles.component.html',
-    styleUrls: ['tiles.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None,
-    standalone: true,
+  selector: 'fs-tiles',
+  templateUrl: 'tiles.component.html',
+  styleUrls: ['tiles.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  standalone: true,
+  host: {
+    class: 'fs-tiles',
+  },
 })
-export class FsTilesComponent implements AfterContentInit, OnDestroy {
+export class FsTilesComponent {
 
-  @HostBinding('class.fs-tiles')
-  public fsTiles = true;
+  public backgroundColor = input<string | null>(null);
 
-  @ContentChildren(FsTileComponent)
-  public tiles: QueryList<FsTileComponent>;
-
-  @Input() public backgroundColor: string;
-  @Input() public theme: 'dark' | 'light';
-
-  private _destroy$ = new Subject();
-
-  constructor() {
-  }
-
-  ngAfterContentInit() {
-    this._updateTiles();
-    this.tiles.changes
-    .pipe(
-      takeUntil(this._destroy$)
-    )
-    .subscribe((item) => {
-      this._updateTiles();
-    });
-  }
-
-  public ngOnDestroy() {
-    this._destroy$.next(null);
-    this._destroy$.complete();
-  }
-
-  private _updateTiles() {
-    this.tiles.forEach((item: FsTileComponent) => {
-      if (this.backgroundColor) {
-        item.backgroundColor = this.backgroundColor;
-      }
-
-      if (this.theme) {
-        item.theme = this.theme;
-      }
-    });
-  }
 }

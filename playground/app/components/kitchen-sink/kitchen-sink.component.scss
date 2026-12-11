@@ -1,6 +1,18 @@
-.light-box {
-  padding: 15px;
-  border-radius: 4px;
-  background-color: #C6C8D2;
-  display: inline-block;
+.unit {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+// The tokens @firestitch/style sets under html.theme-dark
+.dark-page {
+  --fs-color-primary: #93c5fd;
+  --fs-color-text: #E8EDEC;
+  --fs-color-text-muted: #97A5A6;
+  --fs-color-neutral: #97A5A6;
+  --fs-surface-background: #232428;
+  --fs-hairline: rgba(255, 255, 255, 0.22);
+
+  padding: 20px;
+  border-radius: 14px;
+  background: #18191C;
 }

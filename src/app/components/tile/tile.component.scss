@@ -1,41 +1,184 @@
+// The card reads every color from @firestitch/style's tokens, so it follows the
+// page: marked dark (`html.theme-dark` or `[data-theme="dark"]`), the surface,
+// inks and hairline flip and the brand is lifted, with nothing set here. The
+// fallbacks are the light page's, for an app without the tokens.
+//
+// What each FsTileTone paints: --fs-tile-tone, read by the icon, the arrow and
+// the hover and pressed states. The status hues do not flip; each is a mid tone
+// that reads on both pages.
 .fs-tile {
+  --fs-tile-tone: var(--fs-color-primary, var(--fs-tile-primary, #2563eb));
+
+  &.tone-success {
+    --fs-tile-tone: var(--fs-color-success, #16a34a);
+  }
+
+  &.tone-warning {
+    --fs-tile-tone: var(--fs-color-warning, #d97706);
+  }
+
+  &.tone-danger {
+    --fs-tile-tone: var(--fs-color-danger, #dc2626);
+  }
+
+  &.tone-info {
+    --fs-tile-tone: var(--fs-color-info, #2563eb);
+  }
+
+  &.tone-pending {
+    --fs-tile-tone: #7c3aed;
+  }
+
+  &.tone-neutral {
+    --fs-tile-tone: var(--fs-color-neutral, #64748b);
+  }
+}
+
+// An outlined surface, its tone only on its icon until it is hovered or pressed
+.fs-tile {
+  display: block;
+  min-width: 0;
   box-sizing: border-box;
-
-  .label {
-    font-size: 75%;
-    color: #A2ADB9;
-  }
-
-  .content {
-    font-size: 125%;
-    color: #393C4A;
-  }
+  animation: fs-tile-rise 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 
   .wrapper {
-    background-color: #fff;
-    border-radius: 4px;
-    padding: 10px;
-    display: inline-flex;
+    display: flex;
     flex-direction: column;
-    min-width: 100px;
-    box-sizing: border-box;
+    width: 100%;
     height: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 16px;
+    border-radius: var(--fs-radius-card, 14px);
+    border: 1px solid var(--fs-hairline, #e5e7eb);
+    background-color: var(--fs-surface-background, #fff);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
   }
 
-  &.theme-dark {
-    .label,
-    .content {
-      color: #fff;
+  // A toggle is a button, drawn as the tile rather than as the browser's button.
+  // A button centers its content, and every tile stretches to the row's tallest,
+  // so its content is pinned to the top as a div's is.
+  button.wrapper {
+    justify-content: flex-start;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  // A tile that opens its page, or narrows the list, lifts toward the pointer; a link's arrow leans in
+  .wrapper.interactive:hover,
+  .wrapper.interactive:focus-visible {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--fs-tile-tone) 45%, var(--fs-surface-background, #fff));
+    box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--fs-tile-tone) 60%, transparent);
+
+    .arrow {
+      opacity: 1;
+      transform: translateX(3px);
+    }
+  }
+
+  // Pressed: ringed and washed in its tone, so it reads as the list's filter
+  .wrapper.selected {
+    border-color: var(--fs-tile-tone);
+    outline: 1px solid var(--fs-tile-tone);
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--fs-tile-tone) 20%, var(--fs-surface-background, #fff)) 0%,
+      color-mix(in srgb, var(--fs-tile-tone) 6%, var(--fs-surface-background, #fff)) 70%
+    );
+  }
+
+  .label-row,
+  .content-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  // What it counts leads, as a small uppercase line over the figure
+  .label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--fs-color-text-muted, #64748b);
+  }
+
+  // A display figure, not body text: the one thing on the tile read from
+  // across the room, in the headings' face with every digit the same width
+  .content {
+    min-width: 0;
+    margin-top: 2px;
+    overflow-wrap: anywhere;
+    font-family: var(--fs-heading-font, inherit);
+    font-size: 18px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--fs-color-text, #0f172a);
+  }
+
+  // A line or two under the figure: a longer one stops at three lines and ends in an ellipsis
+  .caption {
+    margin-top: 4px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--fs-color-text-muted, #64748b);
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+
+  .icon,
+  .arrow {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    color: var(--fs-tile-tone);
+  }
+
+  .arrow {
+    margin-top: 6px;
+    opacity: 0.35;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+
+    .wrapper,
+    .arrow {
+      transition: none;
     }
   }
 }
 
-@media (max-width: 600px) {
-  .fs-tile {
-    width: calc(50% - (5px / 2));
+// Tiles rise into place one after another
+@for $index from 1 through 12 {
+  .fs-tile:nth-child(#{$index}) {
+    animation-delay: #{$index * 45}ms;
+  }
+}
 
-    .wrapper {
-      width: 100%;
-    }
+@keyframes fs-tile-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

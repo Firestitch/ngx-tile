@@ -1,15 +1,55 @@
-<div
-    class="wrapper"
-    [style.backgroundColor]="backgroundColor">
+@if (link(); as link) {
+  <a
+      class="wrapper interactive"
+      [routerLink]="link"
+      [queryParams]="queryParams()"
+      [style.backgroundColor]="appliedBackgroundColor()">
+    <ng-container [ngTemplateOutlet]="body"></ng-container>
+  </a>
+} @else if (selected() !== null) {
+  <button
+      type="button"
+      class="wrapper interactive toggle"
+      [class.selected]="selected()"
+      [attr.aria-pressed]="selected()"
+      [style.backgroundColor]="appliedBackgroundColor()"
+      (click)="toggle()">
+    <ng-container [ngTemplateOutlet]="body"></ng-container>
+  </button>
+} @else {
   <div
-      class="content"
-      [style.color]="textColor">
-    <ng-container *ngTemplateOutlet="contentTemplate"></ng-container>
+      class="wrapper"
+      [style.backgroundColor]="appliedBackgroundColor()">
+    <ng-container [ngTemplateOutlet]="body"></ng-container>
   </div>
+}
 
-  <div
-      class="label"
-      [style.color]="textColor">
-    <ng-container *ngTemplateOutlet="labelTemplate"></ng-container>
+<ng-template #body>
+  <div class="label-row">
+    <div
+        class="label"
+        [style.color]="textColor()">
+      <ng-container [ngTemplateOutlet]="labelTemplate() ?? null"></ng-container>
+    </div>
+    @if (icon()) {
+      <mat-icon class="icon">{{ icon() }}</mat-icon>
+    }
   </div>
-</div>
+  <div class="content-row">
+    <div
+        class="content"
+        [style.color]="textColor()">
+      <ng-container [ngTemplateOutlet]="contentTemplate() ?? null"></ng-container>
+    </div>
+    @if (link()) {
+      <mat-icon class="arrow">arrow_forward</mat-icon>
+    }
+  </div>
+  @if (captionTemplate(); as captionTemplate) {
+    <div
+        class="caption"
+        [style.color]="textColor()">
+      <ng-container [ngTemplateOutlet]="captionTemplate"></ng-container>
+    </div>
+  }
+</ng-template>

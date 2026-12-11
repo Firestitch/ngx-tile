@@ -1,53 +1,218 @@
-<h2>Dark Theme</h2>
-
-<ng-container *ngTemplateOutlet="tiles"></ng-container>
-
-
-<h2>Light Theme</h2>
-<div class="light-box">
-  <ng-container *ngTemplateOutlet="tiles; context:{ theme: 'light' }"></ng-container>
-</div>
-
-
-<h2>Status Colors</h2>
+<h2>
+  Tiles
+</h2>
 <fs-tiles>
-  <fs-tile backgroundColor="#43A047">
-    <ng-template fsTileLabel>Status</ng-template>
-    <ng-template fsTileContent>Active</ng-template>
+  <fs-tile
+      [icon]="'south_west'"
+      [link]="['/']">
+    <ng-template fsTileLabel>
+      Deposits
+    </ng-template>
+    <ng-template fsTileContent>
+      $100,000
+      <span class="unit">
+        USD
+      </span>
+    </ng-template>
   </fs-tile>
-  <fs-tile backgroundColor="#FB8C00">
-    <ng-template fsTileLabel>Status</ng-template>
-    <ng-template fsTileContent>Pending</ng-template>
+  <fs-tile
+      [icon]="'tune'"
+      [link]="['/']">
+    <ng-template fsTileLabel>
+      Adjustments
+    </ng-template>
+    <ng-template fsTileContent>
+      +$40,000
+      <span class="unit">
+        USD
+      </span>
+    </ng-template>
   </fs-tile>
-  <fs-tile backgroundColor="#E53935">
-    <ng-template fsTileLabel>Status</ng-template>
-    <ng-template fsTileContent>Closed</ng-template>
+  <fs-tile
+      [icon]="'payments'"
+      [link]="['/']">
+    <ng-template fsTileLabel>
+      Meta spend
+    </ng-template>
+    <ng-template fsTileContent>
+      $247,879
+      <span class="unit">
+        USD
+      </span>
+    </ng-template>
+    <ng-template fsTileCaption>
+      Its ad accounts, each from its spend start date
+    </ng-template>
+  </fs-tile>
+  <fs-tile
+      [icon]="'receipt_long'">
+    <ng-template fsTileLabel>
+      Tax
+    </ng-template>
+    <ng-template fsTileContent>
+      $779
+      <span class="unit">
+        USD
+      </span>
+    </ng-template>
+    <ng-template fsTileCaption>
+      On that spend, at each ad account's rate
+    </ng-template>
+  </fs-tile>
+  <fs-tile
+      [icon]="'savings'"
+      [tone]="'danger'"
+      [link]="['/']">
+    <ng-template fsTileLabel>
+      Balance
+    </ng-template>
+    <ng-template fsTileContent>
+      -$108,657
+      <span class="unit">
+        USD
+      </span>
+    </ng-template>
+    <ng-template fsTileCaption>
+      Out of money
+    </ng-template>
   </fs-tile>
 </fs-tiles>
-
-
-<ng-template #tiles let-theme="theme">
-
-  <fs-tiles [theme]="theme">
-    <fs-tile customClass="custom">
-      <ng-template fsTileLabel>Status</ng-template>
-      <ng-template fsTileContent>Active</ng-template>
+<h2>
+  Toggles
+</h2>
+<fs-tiles>
+  @for (status of statuses; track status.name) {
+    <fs-tile
+        [icon]="status.icon"
+        [tone]="status.tone"
+        [selected]="selectedStatus() === status.name"
+        (selectedChange)="selectedStatus.set($event ? status.name : null)">
+      <ng-template fsTileLabel>
+        {{ status.name }}
+      </ng-template>
+      <ng-template fsTileContent>
+        {{ status.count }}
+      </ng-template>
+      <ng-template fsTileCaption>
+        {{ status.caption }}
+      </ng-template>
     </fs-tile>
-    <fs-tile>
-      <ng-template fsTileLabel>Duration</ng-template>
-      <ng-template fsTileContent>85h</ng-template>
+  }
+</fs-tiles>
+<h2>
+  Dark Page
+</h2>
+<p>
+  The page's
+  <code>
+    html.theme-dark
+  </code>
+  sets &#64;firestitch/style's dark tokens; this box sets the same ones.
+</p>
+<div class="dark-page">
+  <fs-tiles>
+    <fs-tile
+        [icon]="'south_west'"
+        [link]="['/']">
+      <ng-template fsTileLabel>
+        Deposits
+      </ng-template>
+      <ng-template fsTileContent>
+        $100,000
+        <span class="unit">
+          USD
+        </span>
+      </ng-template>
     </fs-tile>
-    <fs-tile>
-      <ng-template fsTileLabel>Cost</ng-template>
-      <ng-template fsTileContent>$4,451</ng-template>
+    <fs-tile
+        [icon]="'tune'"
+        [link]="['/']">
+      <ng-template fsTileLabel>
+        Adjustments
+      </ng-template>
+      <ng-template fsTileContent>
+        +$40,000
+        <span class="unit">
+          USD
+        </span>
+      </ng-template>
     </fs-tile>
-    <fs-tile>
-      <ng-template fsTileLabel>Estimate</ng-template>
-      <ng-template fsTileContent>10-50h</ng-template>
+    <fs-tile
+        [icon]="'payments'"
+        [link]="['/']">
+      <ng-template fsTileLabel>
+        Meta spend
+      </ng-template>
+      <ng-template fsTileContent>
+        $247,879
+        <span class="unit">
+          USD
+        </span>
+      </ng-template>
+      <ng-template fsTileCaption>
+        Its ad accounts, each from its spend start date
+      </ng-template>
     </fs-tile>
-    <fs-tile>
-      <ng-template fsTileLabel>Due Date</ng-template>
-      <ng-template fsTileContent>Jan 30</ng-template>
+    <fs-tile
+        [icon]="'receipt_long'">
+      <ng-template fsTileLabel>
+        Tax
+      </ng-template>
+      <ng-template fsTileContent>
+        $779
+        <span class="unit">
+          USD
+        </span>
+      </ng-template>
+      <ng-template fsTileCaption>
+        On that spend, at each ad account's rate
+      </ng-template>
+    </fs-tile>
+    <fs-tile
+        [icon]="'savings'"
+        [tone]="'danger'"
+        [link]="['/']">
+      <ng-template fsTileLabel>
+        Balance
+      </ng-template>
+      <ng-template fsTileContent>
+        -$108,657
+        <span class="unit">
+          USD
+        </span>
+      </ng-template>
+      <ng-template fsTileCaption>
+        Out of money
+      </ng-template>
     </fs-tile>
   </fs-tiles>
-</ng-template>
+</div>
+<h2>
+  Status Colors
+</h2>
+<fs-tiles>
+  <fs-tile [backgroundColor]="'#43A047'">
+    <ng-template fsTileLabel>
+      Status
+    </ng-template>
+    <ng-template fsTileContent>
+      Active
+    </ng-template>
+  </fs-tile>
+  <fs-tile [backgroundColor]="'#FB8C00'">
+    <ng-template fsTileLabel>
+      Status
+    </ng-template>
+    <ng-template fsTileContent>
+      Pending
+    </ng-template>
+  </fs-tile>
+  <fs-tile [backgroundColor]="'#E53935'">
+    <ng-template fsTileLabel>
+      Status
+    </ng-template>
+    <ng-template fsTileContent>
+      Closed
+    </ng-template>
+  </fs-tile>
+</fs-tiles>

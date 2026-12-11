@@ -1,9 +1,12 @@
 @use '@angular/material' as mat;
+
+// The brand for a tile's primary tone in an app without @firestitch/style's
+// --fs-color-primary, which wins wherever it is set (and is lifted on a dark page)
 @mixin fs-tile($theme) {
 
   $primary: mat.m2-define-palette($theme);
 
-  .fs-tile.theme-dark .wrapper {
-    background: mat.m2-get-color-from-palette($primary);
+  .fs-tile {
+    --fs-tile-primary: #{mat.m2-get-color-from-palette($primary)};
   }
 }
