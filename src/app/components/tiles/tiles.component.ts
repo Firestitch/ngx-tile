@@ -17,6 +17,8 @@ import {
   standalone: true,
   host: {
     class: 'fs-tiles',
+    // The hook @firestitch/test finds a row of tiles by
+    'data-fs': 'tiles',
   },
 })
 export class FsTilesComponent {

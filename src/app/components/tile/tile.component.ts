@@ -37,6 +37,8 @@ import { FsTilesComponent } from '../tiles/tiles.component';
   ],
   host: {
     '[class]': 'hostClass()',
+    // The hooks @firestitch/test finds a tile by: its kind, and its parts in the template
+    'data-fs': 'tile',
   },
 })
 export class FsTileComponent {

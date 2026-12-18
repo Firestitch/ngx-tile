@@ -28,16 +28,20 @@
   <div class="label-row">
     <div
         class="label"
+        data-fs-part="label"
         [style.color]="textColor()">
       <ng-container [ngTemplateOutlet]="labelTemplate() ?? null"></ng-container>
     </div>
     @if (icon()) {
-      <mat-icon class="icon">{{ icon() }}</mat-icon>
+      <mat-icon
+          class="icon"
+          data-fs-part="icon">{{ icon() }}</mat-icon>
     }
   </div>
   <div class="content-row">
     <div
         class="content"
+        data-fs-part="content"
         [style.color]="textColor()">
       <ng-container [ngTemplateOutlet]="contentTemplate() ?? null"></ng-container>
     </div>
@@ -48,6 +52,7 @@
   @if (captionTemplate(); as captionTemplate) {
     <div
         class="caption"
+        data-fs-part="caption"
         [style.color]="textColor()">
       <ng-container [ngTemplateOutlet]="captionTemplate"></ng-container>
     </div>
